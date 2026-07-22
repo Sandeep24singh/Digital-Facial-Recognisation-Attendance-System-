@@ -1,85 +1,386 @@
-# Smart Facial Attendance System
+<div align="center">
 
-> Real-time AI attendance system — OpenCV · Random Forest · Flask · SQLite
+# 🎯 Smart Facial Attendance System
 
-## Architecture
+### A Real-Time AI-Powered Attendance Management System using Face Recognition
+
+![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)
+![Flask](https://img.shields.io/badge/Flask-Web_Framework-black?style=for-the-badge&logo=flask)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer_Vision-green?style=for-the-badge&logo=opencv)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Facial_Landmarks-orange?style=for-the-badge)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Machine_Learning-yellow?style=for-the-badge&logo=scikitlearn)
+![SQLite](https://img.shields.io/badge/SQLite-Database-blue?style=for-the-badge&logo=sqlite)
+
+An intelligent facial recognition-based attendance management system that automates attendance recording using Computer Vision and Machine Learning.
+
+</div>
+
+---
+
+# 📖 Overview
+
+Traditional attendance systems are slow, manual, and susceptible to human errors such as proxy attendance and incorrect record keeping.
+
+**Smart Facial Attendance System** eliminates these problems by automatically identifying registered individuals using facial recognition and recording their attendance in real time.
+
+The system uses **OpenCV** and **MediaPipe** to detect facial landmarks, extracts facial features, and recognizes users using a trained **Random Forest Machine Learning model**. Once identified, attendance is instantly recorded in the database without any manual intervention.
+
+---
+
+# 🚀 Features
+
+✅ Real-time Face Detection
+
+✅ Face Registration
+
+✅ Facial Feature Extraction
+
+✅ Machine Learning-based Face Recognition
+
+✅ Automatic Attendance Recording
+
+✅ Secure Student Database
+
+✅ Fast Recognition Process
+
+✅ Simple Web Interface
+
+✅ Fully Automated Workflow
+
+---
+
+# 🎥 System Workflow
 
 ```
-smart-attendance/
-├── app.py                  # Flask REST API (12 endpoints)
-├── run.py                  # Entry point
+                Webcam
+                   │
+                   ▼
+        Face Detection (OpenCV)
+                   │
+                   ▼
+      Facial Landmark Detection
+            (MediaPipe)
+                   │
+                   ▼
+       Feature Extraction
+                   │
+                   ▼
+    Random Forest ML Classifier
+                   │
+                   ▼
+      Identity Prediction
+                   │
+                   ▼
+    Attendance Stored in SQLite
+```
+
+---
+
+# ⚙️ How It Works
+
+## 1️⃣ User Registration
+
+The administrator registers a student by capturing facial images using a webcam.
+
+During registration:
+
+- Facial landmarks are detected
+- Face embeddings are generated
+- Student information is stored
+- Training data is prepared
+
+---
+
+## 2️⃣ Model Training
+
+After registration:
+
+- Face embeddings are extracted
+- Features are processed
+- A Random Forest Classifier is trained
+- The trained model is saved for future recognition
+
+---
+
+## 3️⃣ Face Recognition
+
+When attendance starts:
+
+- Webcam captures live video
+- Face is detected
+- Facial landmarks are extracted
+- Stored ML model predicts the identity
+
+---
+
+## 4️⃣ Attendance Marking
+
+Once the identity is verified:
+
+- Student name is recognized
+- Current date is recorded
+- Current time is recorded
+- Attendance is automatically stored inside the SQLite database
+
+No manual interaction is required throughout the entire process.
+
+---
+
+# 🛠️ Technology Stack
+
+| Technology | Purpose |
+|------------|----------|
+| Python | Core Programming Language |
+| Flask | Backend Web Framework |
+| OpenCV | Image Processing & Face Detection |
+| MediaPipe | Facial Landmark Extraction |
+| Scikit-Learn | Machine Learning Model |
+| SQLite | Attendance Database |
+| HTML5 | Frontend |
+| CSS3 | Styling |
+| JavaScript | Client-side Logic |
+
+---
+
+# 📂 Project Structure
+
+```
+Smart-Attendance/
+│
+├── app.py
+├── run.py
 ├── requirements.txt
+├── README.md
+│
+├── data/
+│   ├── attendance.db
+│   ├── known_faces/
+│   └── face_model.pkl
+│
 ├── models/
-│   └── database.py         # SQLite schema + seeding
-├── utils/
-│   └── face_engine.py      # Face detection, LBP features, RF classifier, liveness
-├── templates/
-│   ├── index.html          # Dashboard + live recognition
-│   ├── register.html       # Face registration wizard
-│   └── admin.html          # Admin panel
+│   ├── __init__.py
+│   └── database.py
+│
 ├── static/
-│   ├── css/main.css
-│   └── js/{main,register,admin}.js
-└── data/
-    ├── attendance.db       # SQLite database
-    └── face_model.pkl      # Trained Random Forest model
+│   ├── css/
+│   ├── images/
+│   └── js/
+│
+├── templates/
+│   ├── index.html
+│   ├── register.html
+│   └── admin.html
+│
+└── utils/
+    └── face_engine.py
 ```
 
-## Quick Start
+---
+
+# 💻 Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/Sandeep24singh/Digital-Facial-Recognisation-Attendance-System-.git
+```
+
+Move into the project
+
+```bash
+cd Digital-Facial-Recognisation-Attendance-System-
+```
+
+---
+
+## Create Virtual Environment
+
+Windows
+
+```bash
+python -m venv venv
+```
+
+Activate
+
+```bash
+venv\Scripts\activate
+```
+
+Linux / Mac
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
-python3 run.py
-# → http://localhost:5000
 ```
 
-## Features
+---
 
-| Feature | Details |
-|---|---|
-| Face Detection | OpenCV Haar Cascade |
-| Feature Extraction | Local Binary Pattern (LBP) histograms |
-| Classifier | Random Forest (200 trees) |
-| Anti-Proxy / Liveness | Laplacian texture variance |
-| Accuracy | 95%+ in good lighting |
-| Database | SQLite with 4 tables |
-| Students | 100+ supported |
-| API | 12 REST endpoints |
+## Run the Application
 
-## API Endpoints
+```bash
+python run.py
+```
 
-| Method | Route | Description |
-|---|---|---|
-| GET | /api/students | List all students |
-| POST | /api/students | Add student |
-| DELETE | /api/students/:id | Delete student |
-| POST | /api/register_face | Register face samples + retrain |
-| POST | /api/recognize | Recognize face + mark attendance |
-| GET | /api/attendance?date= | Today's attendance |
-| GET | /api/attendance/all | All records |
-| GET | /api/attendance/stats | Dashboard stats |
-| GET | /api/attendance/:uid/history | Student history |
-| DELETE | /api/attendance/delete/:id | Delete record |
-| GET | /api/model/status | Model info |
-| POST | /api/model/retrain | Force retrain |
+or
 
-## Tech Stack
+```bash
+python app.py
+```
 
-- **Backend**: Flask 3, Python 3.12
-- **Face Detection**: OpenCV Haar Cascade
-- **Features**: LBP (Local Binary Pattern) histograms on 4×4 grid
-- **Classifier**: Random Forest (scikit-learn, 200 estimators)
-- **Anti-Spoofing**: Laplacian variance texture analysis
-- **Database**: SQLite3 (students, attendance, embeddings, sessions)
-- **Frontend**: Vanilla JS + CSS custom properties, no framework
+The application will start on
 
-## How Recognition Works
+```
+http://127.0.0.1:5000
+```
 
-1. Browser captures webcam frame → sends as base64 to `/api/recognize`
-2. OpenCV Haar cascade detects face bounding boxes
-3. Each face chip is normalized to 64×64 grayscale
-4. LBP histogram extracted over 4×4 spatial grid (256-dim vector)
-5. Random Forest predicts identity + confidence probability
-6. If confidence ≥ 45% → recognized; else → Unknown
-7. Laplacian texture check → blocks printed photos / screens
-8. Attendance written to SQLite (unique per student per day)
+---
+
+# 📸 Screens
+
+The project contains
+
+- Home Page
+- Student Registration
+- Live Face Recognition
+- Attendance Dashboard
+- Attendance Database
+
+*(Add screenshots here for a professional GitHub repository.)*
+
+---
+
+# 🧠 Machine Learning Pipeline
+
+```
+Face Image
+      │
+      ▼
+OpenCV Detection
+      │
+      ▼
+MediaPipe Landmarks
+      │
+      ▼
+Feature Vector
+      │
+      ▼
+Random Forest Classifier
+      │
+      ▼
+Identity Prediction
+      │
+      ▼
+Attendance Database
+```
+
+---
+
+# 📊 Database
+
+The project uses **SQLite** to store:
+
+- Student Information
+- Attendance Records
+- Date
+- Time
+- Registration Details
+
+---
+
+# 🎯 Advantages
+
+✔ Eliminates Manual Attendance
+
+✔ Prevents Proxy Attendance
+
+✔ Fast Recognition
+
+✔ Easy to Use
+
+✔ Low Cost
+
+✔ Lightweight Database
+
+✔ Real-Time Processing
+
+✔ Easy Deployment
+
+---
+
+# 🔒 Future Improvements
+
+- Face Anti-Spoofing
+- Deep Learning Models (FaceNet / ArcFace)
+- Multi-Camera Support
+- Cloud Database
+- Mobile Application
+- Email Attendance Reports
+- QR + Face Hybrid Authentication
+- Role-Based Authentication
+- Attendance Analytics Dashboard
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+
+2. Create your feature branch
+
+```bash
+git checkout -b feature-name
+```
+
+3. Commit changes
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push changes
+
+```bash
+git push origin feature-name
+```
+
+5. Open a Pull Request
+
+---
+
+# 📝 License
+
+This project is developed for educational and research purposes.
+
+You may modify and use it under the terms of the MIT License.
+
+---
+
+# 👨‍💻 Author
+
+## **Sandeep Singh**
+
+**B.Tech - Computer Science & Engineering**
+
+📧 Email: **sandeep242004singh@gmail.com**
+
+GitHub: **https://github.com/Sandeep24singh**
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project useful, please consider giving it a Star.
+
+Made with ❤️ using Python, Flask, OpenCV & Machine Learning.
+
+</div>
