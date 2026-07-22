@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart Facial Attendance System</title>
+<link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">👁️</span>
+    <span>FaceAttend</span>
+    <span class="nav-badge">HBTU CSE</span>
+  </div>
+  <div class="nav-links">
+    <a href="/" class="nav-link active">Dashboard</a>
+    <a href="/register" class="nav-link">Register Face</a>
+    <a href="/admin" class="nav-link">Admin Panel</a>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- Stats Row -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-card"><div class="stat-num" id="stat-total">--</div><div class="stat-label">Total Students</div></div>
+    <div class="stat-card green"><div class="stat-num" id="stat-today">--</div><div class="stat-label">Present Today</div></div>
+    <div class="stat-card blue"><div class="stat-num" id="stat-reg">--</div><div class="stat-label">Face Registered</div></div>
+    <div class="stat-card purple"><div class="stat-num" id="stat-records">--</div><div class="stat-label">Total Records</div></div>
+  </div>
+
+  <div class="main-grid">
+    <!-- Camera Panel -->
+    <div class="panel camera-panel">
+      <div class="panel-header">
+        <h2>📸 Live Recognition</h2>
+        <div class="status-dot" id="camStatus"></div>
+      </div>
+
+      <div class="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay" class="overlay"></canvas>
+        <div class="camera-placeholder" id="camPlaceholder">
+          <div class="cam-icon">📷</div>
+          <p>Click Start Camera to begin</p>
+        </div>
+      </div>
+
+      <div class="cam-controls">
+        <button class="btn btn-primary" id="btnStart">▶ Start Camera</button>
+        <button class="btn btn-danger" id="btnStop" disabled>⏹ Stop</button>
+        <button class="btn btn-success" id="btnCapture" disabled>✅ Mark Attendance</button>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="autoMode"/> Auto-mark every 3s
+        </label>
+      </div>
+
+      <!-- Recognition result -->
+      <div class="recognition-result" id="recResult" style="display:none"></div>
+
+      <!-- Model status banner -->
+      <div class="model-banner" id="modelBanner"></div>
+    </div>
+
+    <!-- Attendance Log -->
+    <div class="panel log-panel">
+      <div class="panel-header">
+        <h2>📋 Today's Attendance</h2>
+        <div>
+          <input type="date" id="dateFilter" class="date-input"/>
+          <button class="btn btn-sm" onclick="loadAttendance()">🔄</button>
+        </div>
+      </div>
+      <div class="attendance-table-wrap">
+        <table class="attendance-table">
+          <thead>
+            <tr><th>#</th><th>Name</th><th>Roll</th><th>Time</th><th>Confidence</th><th>Status</th></tr>
+          </thead>
+          <tbody id="attendanceBody">
+            <tr><td colspan="6" class="empty-row">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="tableFooter"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

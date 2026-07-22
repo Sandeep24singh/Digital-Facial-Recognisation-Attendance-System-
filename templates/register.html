@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Register Face – FaceAttend</title>
+<link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">👁️</span>
+    <span>FaceAttend</span>
+    <span class="nav-badge">HBTU CSE</span>
+  </div>
+  <div class="nav-links">
+    <a href="/" class="nav-link">Dashboard</a>
+    <a href="/register" class="nav-link active">Register Face</a>
+    <a href="/admin" class="nav-link">Admin Panel</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-title">
+    <h1>📸 Face Registration</h1>
+    <p>Capture 5–10 photos for each student to train the recognition model.</p>
+  </div>
+
+  <div class="main-grid" style="grid-template-columns: 1fr 1fr">
+    <div class="panel">
+      <div class="panel-header"><h2>Select Student</h2></div>
+      <select class="input" id="studentSelect">
+        <option value="">-- Select Student --</option>
+      </select>
+      <div id="selectedInfo" class="selected-info" style="display:none"></div>
+
+      <div class="cam-section">
+        <div class="camera-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay" class="overlay"></canvas>
+          <div class="camera-placeholder" id="camPlaceholder">
+            <div class="cam-icon">📷</div>
+            <p>Select a student then start camera</p>
+          </div>
+        </div>
+        <div class="cam-controls" style="margin-top:12px">
+          <button class="btn btn-primary" id="btnStart">▶ Start Camera</button>
+          <button class="btn btn-danger" id="btnStop" disabled>⏹ Stop</button>
+        </div>
+        <div class="capture-bar">
+          <button class="btn btn-success" id="btnCapture" disabled>📸 Capture Photo</button>
+          <span id="captureCount" class="capture-count">0 / 8 captured</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><h2>Captured Samples</h2></div>
+      <div id="thumbGrid" class="thumb-grid"></div>
+      <div class="reg-actions">
+        <button class="btn btn-warning" id="btnClear">🗑 Clear All</button>
+        <button class="btn btn-primary" id="btnRegister" disabled>✅ Register Face</button>
+      </div>
+      <div id="regProgress" class="progress-wrap" style="display:none">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p id="progressMsg">Processing...</p>
+      </div>
+      <div id="regResult" class="msg-bar" style="display:none"></div>
+
+      <hr class="divider"/>
+      <div class="panel-header"><h2>Registration Tips</h2></div>
+      <ul class="tips-list">
+        <li>✅ Capture 6–10 samples per student</li>
+        <li>✅ Vary angle slightly (left/right/center)</li>
+        <li>✅ Ensure good lighting on the face</li>
+        <li>✅ Remove glasses if possible for better accuracy</li>
+        <li>⚠️ Avoid blurry or obscured face shots</li>
+        <li>⚠️ Model auto-retrains after registration</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/register.js"></script>
+</body>
+</html>
